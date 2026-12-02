@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "piiseeker"
+version = "1.0.0"
+description = "Pakistan-aware PII scanner and redactor (CNIC, PK mobile/IBAN, cards, secrets) with bilingual Urdu/English reports"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "CyberBoy50" }]
+keywords = ["pii", "privacy", "redaction", "cnic", "pakistan", "security"]
+dependencies = []
+
+[project.scripts]
+piiseeker = "piiseeker.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["piiseeker*"]

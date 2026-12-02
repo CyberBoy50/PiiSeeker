@@ -1,0 +1,10 @@
+{
+  "user": {
+    "name": "Test User",
+    "cnic": "35202-1234567-1",
+    "contacts": ["0300-1234567", "test.user@example.com"]
+  },
+  "bank": {
+    "iban": "PK93MEZN0000001234567890"
+  }
+}

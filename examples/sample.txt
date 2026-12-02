@@ -1,0 +1,10 @@
+# Synthetic test data only — no real personal information.
+Name: Test User
+CNIC: 35202-1234567-1
+Mobile: 0300-1234567, WhatsApp +92 321 9876543
+IBAN: PK93MEZN0000001234567890
+Email: test.user@example.com
+Card: 4242 4242 4242 4242
+Office PTCL: 042-35781234
+Server: 192.168.1.10
+Date of birth: 15/06/1995
