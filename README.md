@@ -17,6 +17,63 @@ Reports are bilingual — every summary and finding is shown in Urdu and English
 
 PiiSeeker is an independent upgrade inspired by the public concept of **[microsoft/presidio](https://github.com/microsoft/presidio)** (MIT License) — Microsoft's PII detection and anonymization framework. Presidio is a powerful general-purpose library, but it has no Pakistani recognizers (no CNIC, no PK mobile, no PK IBAN bank codes), needs NLP models and dependencies, and reports in English only. PiiSeeker keeps the detect → score → anonymize idea, rewrites it from scratch in dependency-free Python, and adds the Pakistan-specific layer. **No upstream code is copied** — every recognizer, validator and report line here is original.
 
+## Quick start (step by step)
+
+You need: Python 3.10 or newer. Nothing else — no `pip install`, no API key, fully offline.
+
+**Step 1 — Download the tool**
+
+```bash
+git clone https://github.com/CyberBoy50/PiiSeeker.git
+cd PiiSeeker
+```
+
+**Step 2 — Check it runs**
+
+```bash
+python3 -m piiseeker --version
+```
+
+You should see:
+
+```
+PiiSeeker 1.0.0
+```
+
+**Step 3 — Run the included example**
+
+```bash
+python3 -m piiseeker scan examples/sample.txt
+```
+
+You should see (first lines):
+
+```
+PiiSeeker v1.0.0 — حساس معلومات کی رپورٹ / Sensitive Information Report
+
+خلاصہ / Summary
+جانچی گئی فائلیں / Files scanned:        1
+کل نتائج / Total findings:              9
+سب سے زیادہ شدت / Highest severity:    high (زیادہ)
+```
+
+**Step 4 — Scan your own file**
+
+```bash
+python3 -m piiseeker scan my-file.txt
+```
+
+**Step 5 — Hide the sensitive values (redaction)**
+
+```bash
+python3 -m piiseeker scan my-file.txt --redact-mode mask
+cat my-file.redacted.txt
+```
+
+A mobile number like `0345-4210441` comes out as `0345-***0441` in the redacted copy.
+
+Full command list: see [Usage](#usage) below. All rules: `python3 -m piiseeker rules`.
+
 ## Install
 
 PiiSeeker needs only Python 3.10 or newer:
